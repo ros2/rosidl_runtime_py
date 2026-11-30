@@ -75,6 +75,13 @@ def set_message_fields(
                 value = array.array('B', field_value)
             elif field_type is numpy.ndarray:
                 value = numpy.array(field_value, dtype=field.dtype)
+            elif field_type is bytes and isinstance(field_value, str):
+                # A 'byte' field is exported by message_to_ordereddict() as a
+                # str (each byte mapped through chr()), so reconstruct the bytes
+                # by re-encoding each character's code point. This makes
+                # message_to_ordereddict() and set_message_fields() proper
+                # inverses for the 'byte' type.
+                value = bytes(ord(c) for c in field_value)
             elif type(field_value) is field_type:
                 value = field_value
             # We can't import these types directly, so we use the qualified class name to

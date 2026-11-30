@@ -155,6 +155,38 @@ def test_set_message_fields_full():
     assert msg0 == msg1
 
 
+def test_set_message_fields_byte():
+    # Regression test: a 'byte' field is exported by message_to_ordereddict() as a
+    # str (each byte mapped through chr()), and set_message_fields() must accept it
+    # back so the two functions are proper inverses.
+    from rosidl_runtime_py.convert import message_to_ordereddict
+
+    class Byte:
+        __slots__ = ['data']
+        _fields_and_field_types = {'data': 'byte'}
+        SLOT_TYPES = (
+            rosidl_parser.definition.BasicType(rosidl_parser.definition.BASIC_TYPE_BYTE),
+        )
+
+        def __init__(self, data=b''):
+            self.data = data
+
+        def get_fields_and_field_types(self):
+            return self._fields_and_field_types
+
+        def __eq__(self, other):
+            return type(other) is type(self) and other.data == self.data
+
+    for byte_value in (b'\x00', b'\x05', bytes(range(256))):
+        msg = Byte(data=byte_value)
+        values = dict(message_to_ordereddict(msg))
+        # The exported value must be a str, mirroring the bug report.
+        assert isinstance(values['data'], str)
+        out = Byte()
+        set_message_fields(out, values)
+        assert out == msg
+
+
 def test_set_message_fields_invalid():
     msg = message_fixtures.get_msg_basic_types()[0]
     invalid_field = {}
