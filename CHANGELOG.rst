@@ -2,6 +2,15 @@
 Changelog for package rosidl_runtime_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Remove deprecated nested type support from message import (`#50 <https://github.com/ros2/rosidl_runtime_py/issues/50>`_)
+  Passing an object that contains a `NamespacedType` (e.g., a sequence
+  type) to `import_message_from_namespaced_type()` instead of the
+  `NamespacedType` itself has been deprecated since
+  https://github.com/ros2/rosidl_python/pull/74 (Eloquent).
+* Contributors: Christophe Bedard
+
 0.16.1 (2026-11-03)
 -------------------
 * Make custom YAML for ordereddict respect flow_style argument (`#45 <https://github.com/ros2/rosidl_runtime_py/issues/45>`_)
