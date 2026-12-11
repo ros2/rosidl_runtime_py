@@ -2,8 +2,8 @@
 Changelog for package rosidl_runtime_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.17.0 (2026-12-11)
+-------------------
 * Remove deprecated nested type support from message import (`#50 <https://github.com/ros2/rosidl_runtime_py/issues/50>`_)
   Passing an object that contains a `NamespacedType` (e.g., a sequence
   type) to `import_message_from_namespaced_type()` instead of the
